@@ -8,7 +8,7 @@
 | STT | Họ và tên | MSSV | Vai trò chính | Sản phẩm đầu ra |
 |---:|---|---|---|---|
 | 1 | Nguyễn Trà My | [cần bổ sung] | Data Collection, Data Exploration, Question Formulation: Q1 & Q2 | `01_collection_exploration.ipynb`, `02_analysis_questions12.ipynb` |
-| 2 | Võ Đăng Khoa | [cần bổ sung] | Data Preprocessing, Question Formulation: Q3 & Q4 | `02_analysis_preprocessing.ipynb`, `02_analysis_questions34.ipynb` |
+| 2 | Võ Đăng Khoa | [cần bổ sung] | Data Preprocessing, Question Formulation: Q3 & Q4 | `02_analysis.ipynb`, `src/preprocessing.py` |
 | 3 | Trần Nhật Nam | [cần bổ sung] | Question Formulation: Q5 & Q6 (Machine Learning) | `02_analysis_question5.ipynb`, `03_ml_question.ipynb` |
 | – | Cả nhóm | – | Summary & Reflection | `04_summary_reflection.ipynb` |
 
@@ -20,8 +20,8 @@ Mỗi thành viên phụ trách 2 câu hỏi; câu hỏi Q6 được trả lời
 |---|---|---|---|
 | Q1 | Nguyễn Trà My | Phân tích | `02_analysis_questions12.ipynb` |
 | Q2 | Nguyễn Trà My | Phân tích | `02_analysis_questions12.ipynb` |
-| Q3 | Võ Đăng Khoa | Phân tích | `02_analysis_questions34.ipynb` |
-| Q4 | Võ Đăng Khoa | Phân tích | `02_analysis_questions34.ipynb` |
+| Q3 | Võ Đăng Khoa | Phân tích | `02_analysis.ipynb` |
+| Q4 | Võ Đăng Khoa | Phân tích | `02_analysis.ipynb` |
 | Q5 | Trần Nhật Nam | Phân tích | `02_analysis_question5.ipynb` |
 | Q6 | Trần Nhật Nam | Machine Learning | `03_ml_question.ipynb` |
 
@@ -83,12 +83,12 @@ Hotel_Booking_Demand_LTKHDL/
 ├── data/
 │   ├── raw/                 # dữ liệu gốc (không đưa lên Git)
 │   └── processed/           # dữ liệu sau xử lý (không đưa lên Git)
-├── src/                     # các hàm Python dùng lại
+├── src/                     # các hàm Python dùng lại (preprocessing.py dùng trong 02_analysis.ipynb)
+├── tests/                   # kiểm thử cho src/ (pytest)
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb   # thu thập và khám phá dữ liệu
-│   ├── 02_analysis_preprocessing.ipynb   # tiền xử lý dữ liệu dùng chung
+│   ├── 02_analysis.ipynb                 # tiền xử lý dữ liệu dùng chung + câu hỏi Q3, Q4
 │   ├── 02_analysis_questions12.ipynb     # câu hỏi Q1, Q2
-│   ├── 02_analysis_questions34.ipynb     # câu hỏi Q3, Q4
 │   ├── 02_analysis_question5.ipynb       # câu hỏi Q5
 │   ├── 03_ml_question.ipynb              # câu hỏi Q6 (Machine Learning)
 │   └── 04_summary_reflection.ipynb       # tổng kết và phản ánh cá nhân
@@ -122,13 +122,14 @@ Sau khi tải, đường dẫn file phải là `data/raw/hotel_bookings.csv`.
 Mở Jupyter từ thư mục gốc của project và chạy lần lượt theo thứ tự (Restart & Run All cho từng notebook):
 
 1. `notebooks/01_collection_exploration.ipynb` – thu thập và khám phá dữ liệu.
-2. `notebooks/02_analysis_preprocessing.ipynb` – tiền xử lý dữ liệu, cần chạy trước các notebook phân tích.
-3. `notebooks/02_analysis_questions12.ipynb`, `02_analysis_questions34.ipynb`, `02_analysis_question5.ipynb` – trả lời các câu hỏi Q1–Q5.
+2. `notebooks/02_analysis.ipynb` – tiền xử lý dữ liệu (tạo các file trong `data/processed/`) và câu hỏi Q3, Q4; cần chạy trước các notebook phân tích khác. Notebook dùng module `src/preprocessing.py`, nên phải chạy trong thư mục project (từ thư mục gốc hoặc `notebooks/`).
+3. `notebooks/02_analysis_questions12.ipynb`, `02_analysis_question5.ipynb` – trả lời các câu hỏi Q1, Q2, Q5.
 4. `notebooks/03_ml_question.ipynb` – câu hỏi Q6 (Machine Learning).
 5. `notebooks/04_summary_reflection.ipynb` – tổng kết kết quả và phản ánh cá nhân.
 
 ```bash
 jupyter notebook
+python -m pytest tests -q    # (tùy chọn) kiểm thử các hàm trong src/
 ```
 
 ## 8. Sử dụng công cụ LLM
