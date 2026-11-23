@@ -1,9 +1,114 @@
-"""Hàm phân tích Q3 (thay đổi ADR) và Q4 (tỷ lệ hủy theo nhóm quốc gia)."""
+"""Hàm phân tích dùng chung cho các câu hỏi Q1–Q5 (tỷ lệ, chuẩn hóa, bootstrap theo cụm, cụm booking)."""
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 from scipy import stats
+
+# Cụm booking SUY RA THEO QUY TẮC (không phải lô/đoàn đã được xác nhận – dữ liệu không có mã booking
+# hay mã đoàn): các dòng cùng khách sạn, ngày đến, lead time (=> cùng ngày đặt suy ra), agent, company,
+# phân khúc, kênh, loại đặt cọc và loại khách. Không dùng is_canceled, reservation_status,
+# reservation_status_date. Lưu ý: "không dùng nhãn" KHÔNG có nghĩa mọi cột đều khả dụng lúc đặt phòng –
+# deposit_type có available_at_booking = 'uncertain' trong data_dictionary.csv.
+CLUSTER_COLUMNS = ["hotel", "arrival_date", "lead_time", "agent", "company", "market_segment",
+                   "distribution_channel", "deposit_type", "customer_type"]
+# Các định nghĩa rộng hơn dùng để kiểm tra độ nhạy (mỗi định nghĩa gộp các cụm của định nghĩa trước).
+CLUSTER_VARIANTS = {
+    "chính": CLUSTER_COLUMNS,
+    "bỏ deposit_type": [c for c in CLUSTER_COLUMNS if c != "deposit_type"],
+    "KS × ngày đến × lead time × phân khúc": ["hotel", "arrival_date", "lead_time", "market_segment"],
+    "KS × ngày đến × lead time": ["hotel", "arrival_date", "lead_time"],
+}
+_OUTCOME_COLUMNS = {"is_canceled", "reservation_status", "reservation_status_date"}
+
+
+def booking_cluster_id(df: pd.DataFrame, cols: list[str] | None = None) -> np.ndarray:
+    """Mã cụm booking suy ra (int64) từ các cột đầu vào; NA được coi là một giá trị (dropna=False)."""
+    cols = CLUSTER_COLUMNS if cols is None else list(cols)
+    bad = _OUTCOME_COLUMNS.intersection(cols)
+    if bad:
+        raise ValueError(f"Không được dùng cột kết quả để định nghĩa cụm: {sorted(bad)}")
+    return df.groupby(cols, dropna=False, sort=False, observed=True).ngroup().to_numpy(np.int64)
+
+
+def direct_standardize(y, group, strata, ref_weights=None, row_weight=None,
+                       n_groups: int | None = None, n_strata: int | None = None,
+                       strata_rule: str = "common") -> dict:
+    """Trung bình của y chuẩn hóa trực tiếp theo tầng cho từng nhóm.
+
+    group, strata: mã số nguyên >= 0. ref_weights: trọng số chuẩn theo tầng (độ dài n_strata);
+    mặc định là tổng row_weight theo tầng của mọi nhóm gộp lại. row_weight là số lần chọn mỗi dòng
+    (bootstrap).
+
+    strata_rule = "common" (mặc định, dùng để SO SÁNH các nhóm): chỉ dùng các tầng mà mọi nhóm có dữ
+    liệu đều có mặt; mọi nhóm dùng cùng tập tầng và cùng trọng số chuẩn (chuẩn hóa lại trên tập đó),
+    nên `coverage` (tỷ trọng chuẩn của tập tầng được dùng) giống nhau cho mọi nhóm.
+    strata_rule = "own": mỗi nhóm dùng các tầng của riêng nó; các nhóm KHÔNG còn cùng cơ cấu chuẩn,
+    chỉ dùng để mô tả từng nhóm, không dùng để so sánh.
+    """
+    y = np.asarray(y, float)
+    g, s = np.asarray(group, np.int64), np.asarray(strata, np.int64)
+    w = np.ones_like(y) if row_weight is None else np.asarray(row_weight, float)
+    G = int(g.max()) + 1 if n_groups is None else n_groups
+    K = int(s.max()) + 1 if n_strata is None else n_strata
+    key = g * K + s
+    W = np.bincount(key, weights=w, minlength=G * K).reshape(G, K)
+    Y = np.bincount(key, weights=w * y, minlength=G * K).reshape(G, K)
+    ref = W.sum(axis=0) if ref_weights is None else np.asarray(ref_weights, float)
+    ref = ref / ref.sum()
+    present = W > 0
+    active = W.sum(axis=1) > 0
+    if strata_rule == "common":
+        shared = present[active].all(axis=0) if active.any() else np.zeros(K, bool)
+        use = np.outer(active, shared)
+    elif strata_rule == "own":
+        use = present
+    else:
+        raise ValueError("strata_rule phải là 'common' hoặc 'own'")
+    mean_gs = np.divide(Y, W, out=np.zeros_like(Y), where=present)
+    cov = (use * ref).sum(axis=1)
+    std = np.divide((use * ref * mean_gs).sum(axis=1), cov, out=np.full(G, np.nan), where=cov > 0)
+    crude = np.divide(Y.sum(axis=1), W.sum(axis=1), out=np.full(G, np.nan), where=W.sum(axis=1) > 0)
+    return {"std_mean": std, "coverage": cov, "crude_mean": crude, "strata_used": use}
+
+
+def matched_cell_contrast(y, cell, group, block_of_cell, row_weight=None, weights: str = "pooled",
+                          fixed_weights=None, n_cells: int | None = None, n_blocks: int | None = None) -> dict:
+    """So hai nhóm (group 0 = tham chiếu, 1 = so sánh) trên các ô có cả hai nhóm, cùng trọng số ô.
+
+    Với mỗi khối b (ví dụ khách sạn) và tập ô ghép cặp C_b (ô có cả hai nhóm):
+        M_g = sum_{c in C_b} w_c * mean_{c,g} / sum_{c in C_b} w_c,   chênh (%) = (M_1 / M_0 - 1) * 100.
+    weights: 'pooled' (w_c = W_c0 + W_c1), 'ref' (W_c0), 'comp' (W_c1), 'equal' (1) – ước lượng lại từ
+    row_weight; hoặc fixed_weights (mảng theo ô, cố định từ mẫu gốc): khi đó ô mất ghép cặp trong một
+    lần bootstrap bị bỏ và `kept_weight_share` là tỷ trọng trọng số cố định còn lại.
+    Dòng có group khác 0/1 bị bỏ qua.
+    """
+    y = np.asarray(y, float)
+    c, g = np.asarray(cell, np.int64), np.asarray(group, np.int64)
+    w = np.ones_like(y) if row_weight is None else np.asarray(row_weight, float)
+    keep = (g == 0) | (g == 1)
+    c, g, y, w = c[keep], g[keep], y[keep], w[keep]
+    bc = np.asarray(block_of_cell, np.int64)
+    C = len(bc) if n_cells is None else n_cells
+    B = int(bc.max()) + 1 if n_blocks is None else n_blocks
+    W = np.bincount(c * 2 + g, weights=w, minlength=2 * C).reshape(C, 2)
+    Y = np.bincount(c * 2 + g, weights=w * y, minlength=2 * C).reshape(C, 2)
+    matched = (W[:, 0] > 0) & (W[:, 1] > 0)
+    m = np.divide(Y, W, out=np.zeros_like(Y), where=W > 0)
+    if fixed_weights is not None:
+        base = np.asarray(fixed_weights, float)
+    else:
+        base = {"pooled": W.sum(axis=1), "ref": W[:, 0], "comp": W[:, 1], "equal": np.ones(C)}[weights]
+    wc = np.where(matched, base, 0.0)
+    den = np.bincount(bc, weights=wc, minlength=B)
+    M0 = np.divide(np.bincount(bc, weights=wc * m[:, 0], minlength=B), den, out=np.full(B, np.nan), where=den > 0)
+    M1 = np.divide(np.bincount(bc, weights=wc * m[:, 1], minlength=B), den, out=np.full(B, np.nan), where=den > 0)
+    out = {"mean_ref": M0, "mean_comp": M1, "pct_diff": (M1 / M0 - 1) * 100,
+           "n_matched_cells": np.bincount(bc, weights=matched.astype(float), minlength=B), "matched": matched}
+    if fixed_weights is not None:
+        tot = np.bincount(bc, weights=np.where(base > 0, base, 0.0), minlength=B)
+        out["kept_weight_share"] = np.divide(den, tot, out=np.full(B, np.nan), where=tot > 0)
+    return out
 
 
 # Tỷ lệ
