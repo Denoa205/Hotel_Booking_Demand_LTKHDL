@@ -7,25 +7,27 @@
 
 | STT | Họ và tên | MSSV | Vai trò chính | Sản phẩm đầu ra |
 |---:|---|---|---|---|
-| 1 | Nguyễn Trà My | [cần bổ sung] | Data Collection, Data Exploration, Question Formulation: Q1 & Q2 | `01_collection_exploration.ipynb`, `02_analysis_questions12.ipynb` |
-| 2 | Võ Đăng Khoa | [cần bổ sung] | Data Preprocessing, Question Formulation: Q3 & Q4 | `02_analysis.ipynb`, `02_analysis_questions34.ipynb`, `src/preprocessing.py` |
-| 3 | Trần Nhật Nam | [cần bổ sung] | Question Formulation: Q5 & Q6 (Machine Learning) | `02_analysis_question5.ipynb`, `03_ml_question.ipynb` |
-| – | Cả nhóm | – | Summary & Reflection | `04_summary_reflection.ipynb` |
+| 1 | Nguyễn Trà My | [cần bổ sung] | Data Collection, Data Exploration, Question Formulation: Q1 & Q2 | `01_collection_exploration.ipynb`, `02_analysis.ipynb` (Q1, Q2) |
+| 2 | Võ Đăng Khoa | [cần bổ sung] | Data Preprocessing, Question Formulation: Q3 & Q4 | `02_analysis.ipynb` (tiền xử lý chung, Q3, Q4) |
+| 3 | Trần Nhật Nam | [cần bổ sung] | Question Formulation: Q5 & Q6 (Machine Learning) | `02_analysis.ipynb` (Q5), `03_ml_question.ipynb` |
+| – | Cả nhóm | – | Summary & Reflection | `02_analysis.ipynb` (mục 4; phản ánh cá nhân ở mục 4.3) |
 
 ## 2. Phân công câu hỏi và công việc
 
-Mỗi thành viên phụ trách 2 câu hỏi; câu hỏi Q6 được trả lời bằng mô hình Machine Learning.
+Mỗi thành viên phụ trách 2 câu hỏi; Q6 dự kiến được trả lời bằng mô hình Machine Learning.
 
 | Câu hỏi | Người phụ trách | Loại | Notebook |
 |---|---|---|---|
-| Q1 | Nguyễn Trà My | Phân tích | `02_analysis_questions12.ipynb` |
-| Q2 | Nguyễn Trà My | Phân tích | `02_analysis_questions12.ipynb` |
-| Q3 | Võ Đăng Khoa | Phân tích | `02_analysis_questions34.ipynb` |
-| Q4 | Võ Đăng Khoa | Phân tích | `02_analysis_questions34.ipynb` |
-| Q5 | Trần Nhật Nam | Phân tích | `02_analysis_question5.ipynb` |
+| Q1 | Nguyễn Trà My | Phân tích | `02_analysis.ipynb` |
+| Q2 | Nguyễn Trà My | Phân tích | `02_analysis.ipynb` |
+| Q3 | Võ Đăng Khoa | Phân tích | `02_analysis.ipynb` |
+| Q4 | Võ Đăng Khoa | Phân tích | `02_analysis.ipynb` |
+| Q5 | Trần Nhật Nam | Phân tích | `02_analysis.ipynb` |
 | Q6 | Trần Nhật Nam | Machine Learning | `03_ml_question.ipynb` |
 
-**Công việc chung của cả nhóm:** tổng kết và phản ánh (`04_summary_reflection.ipynb`, mỗi thành viên viết phần phản ánh cá nhân của mình), README, `environment.yml`, `LLM_USAGE.md` và slide thuyết trình.
+> **Trạng thái (24/11/2026):** Q1–Q5 và phần tổng kết đã có trong `02_analysis.ipynb`. Các hàm hỗ trợ được import từ `src/`. Notebook Q6 giữ bản kế hoạch thực nghiệm trước đợt gộp notebook, chưa có code huấn luyện hay kết quả; các tham chiếu tới notebook và hàm cũ cần được cập nhật khi triển khai. Phần phản ánh cá nhân ở mục 4.3 chưa hoàn thiện cho tất cả thành viên. Danh sách việc cần hoàn thành ở mục 9.
+
+**Công việc chung của cả nhóm:** tổng kết tại mục 4 của `02_analysis.ipynb` (mỗi thành viên tự viết phần phản ánh ở mục 4.3), README, `environment.yml`, `LLM_USAGE.md` và slide thuyết trình.
 
 ## 3. Bộ dữ liệu
 
@@ -40,42 +42,79 @@ Bộ dữ liệu **Hotel Booking Demand** ghi lại các lượt đặt phòng t
 
 ### 3.2. Nguồn và giấy phép
 
-- **Nền tảng:** Kaggle – https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
+- **Nguồn tải:** [Hotel Booking Demand trên Kaggle](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand).
+- **Người đăng trên Kaggle:** Jesse Mostipak; phân biệt với các tác giả công bố dữ liệu gốc bên dưới.
 - **Tác giả gốc:** Nuno Antonio, Ana de Almeida và Luis Nunes.
 - **Bài báo gốc:** Antonio, N., de Almeida, A., & Nunes, L. (2019). *Hotel booking demand datasets*. Data in Brief, 22, 41–49. https://doi.org/10.1016/j.dib.2018.11.126
-- **Giấy phép:** Creative Commons Attribution 4.0 International (CC BY 4.0). Khi sử dụng cần ghi nhận tác giả gốc, dẫn nguồn và ghi rõ nếu dữ liệu đã được chỉnh sửa.
+- **Giấy phép dữ liệu gốc:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), được ghi trong [bài công bố gốc](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/). Cần ghi nhận tác giả, dẫn nguồn và nêu các chỉnh sửa. Metadata giấy phép của bản Kaggle chưa đọc lại được trong lần rà soát này; không suy giấy phép từ notebook hoặc bản dữ liệu khác.
 
-### 3.3. Các notebook công khai liên quan
+### 3.3. Các công trình liên quan (Related Work)
 
-Bộ dữ liệu này đã có nhiều notebook phân tích công khai trên Kaggle. Nhóm liệt kê các notebook đã tham khảo và nêu điểm khác biệt của câu hỏi của nhóm.
+Hotel Booking Demand đã có nhiều phân tích về ADR, mùa vụ và hủy phòng. Nhóm đối chiếu tám công trình với notebook hiện tại để nêu phần trùng và phần bổ sung, không coi các chủ đề này là hoàn toàn mới.
 
-| Notebook | Tác giả | Nội dung chính | Điểm khác biệt của nhóm |
+**Phạm vi xác minh (24/11/2026):** đọc toàn văn ba bài báo và code năm notebook, gồm một nguồn Kaggle được đối chiếu qua GitHub cùng tác giả. Không chạy lại code bên ngoài. Các bản code GitHub được cố định phiên bản; dùng liên kết raw khi giao diện notebook không hiển thị.
+
+| Công trình | Nội dung/phương pháp chính | Câu hỏi liên quan | Điểm khác biệt của nhóm |
 |---|---|---|---|
-| [cần bổ sung] | [cần bổ sung] | [cần bổ sung] | [cần bổ sung] |
+| Antonio, de Almeida & Nunes (2019), [Hotel booking demand datasets](https://doi.org/10.1016/j.dib.2018.11.126) — bài giới thiệu dữ liệu; [toàn văn](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) | Công bố dữ liệu H1–H2, định nghĩa biến, thống kê và mốc trích xuất PMS. | Q1–Q6 | Nguồn dữ liệu gốc; không phải notebook trả lời các câu hỏi của nhóm. |
+| Song (2021), [Simultaneous statistical modelling of excess zeros, over/underdispersion, and multimodality with applications in hotel industry](https://doi.org/10.1080/02664763.2020.1769577) — bài báo; [toàn văn](https://pmc.ncbi.nlm.nih.gov/articles/PMC9042022/) | Dùng H1–H2 của Antonio và cộng sự. Mô hình Hermite tổng quát có thành phần tăng xác suất tại 0; phân tích thời gian hủy trong 30 ngày trước ngày đến, với LOS và log(ADR). | Q1 | Đã nghiên cứu đúng biến thời gian hủy. Q1 so tỷ trọng hủy sát ngày theo khách sạn/phân khúc, kiểm soát lead time, có CI và ngưỡng 3/7/14; không xây mô hình Hermite. |
+| `alfredkondoro`, [EDA - Hotel Booking Demand](https://www.kaggle.com/code/alfredkondoro/eda-hotel-booking-demand) — Kaggle; [code GitHub cùng tác giả](https://raw.githubusercontent.com/alfredkondoro/Exploratory_Data_Analysis-Hotel_Booking_Project/471289c120d7eb642a85d88aa4e88f840944b6f7/hotel-booking-project-exploratory-data-analysis.ipynb) | Làm sạch cùng CSV Kaggle: điền thiếu, bỏ trùng, tạo ngày đến/số đêm và heatmap tương quan; loại ADR, đặt cọc khỏi bảng cuối. | Q2, Q4, Q5 (tiền xử lý) | Nhóm giữ các cột cần cho từng câu hỏi; Q4 loại country thiếu thay vì điền mode. Khác biệt ở quy tắc xử lý và mục tiêu phân tích. |
+| Ajit Sharad Mane (`ajitmane36`), [Hotel Booking Analysis](https://github.com/ajitmane36/EDA-Hotel-Booking-Analysis/blob/a54f7a2d8675e04532089af7e82d0762ff7dafed/Hotel_Booking_Analysis_Capstone_Project.ipynb) — GitHub; [raw](https://raw.githubusercontent.com/ajitmane36/EDA-Hotel-Booking-Analysis/a54f7a2d8675e04532089af7e82d0762ff7dafed/Hotel_Booking_Analysis_Capstone_Project.ipynb) | EDA hủy theo lead time/kênh/phân khúc, ADR theo phòng được giao, số booking theo quốc gia; bỏ trùng và chặn ngoại lệ bằng IQR. | Q1, Q2, Q4 | Q1 đo ngày hủy đến ngày đến; Q2 dùng phòng đặt và cùng tháng-năm; Q4 so tỷ lệ hủy PRT–khác, khác đếm booking theo quốc gia. |
+| `alwin-saji-as`, [Hotel Booking Demand Analysis](https://github.com/alwin-saji-as/Hotel-Demand-Dataset-Analysis/blob/8dc9c69bee343bd839aad19cbc000fe95d87d76d/Notebook/Hotel_booking_analysis.ipynb) — GitHub; [raw](https://raw.githubusercontent.com/alwin-saji-as/Hotel-Demand-Dataset-Analysis/8dc9c69bee343bd839aad19cbc000fe95d87d76d/Notebook/Hotel_booking_analysis.ipynb) | ADR theo khách sạn × mùa; tỷ lệ hủy theo khách sạn × đặt cọc sau khi bỏ trùng. Đã ghi nhận Non Refund hủy cao. | Q2, Q3, Q5 | Nhóm so các nhóm lead time/giai đoạn cụ thể và kiểm tra giữ/bỏ trùng; hiện tượng Non Refund hủy cao đã có tiền lệ. |
+| Rand Majed Salem (`Randsalem19`), [Hotel Booking Demand: Exploratory Analysis, Hypothesis Testing, and ML Preparation](https://github.com/Randsalem19/hotel-booking-demand-analysis/blob/d0e8ba5d6eb5b029f2ce898c636c3f452329039f/hotel-booking-demand-analysis/notebooks/Hotel_Booking_Demand_EDA.ipynb) — GitHub; [raw](https://raw.githubusercontent.com/Randsalem19/hotel-booking-demand-analysis/d0e8ba5d6eb5b029f2ce898c636c3f452329039f/hotel-booking-demand-analysis/notebooks/Hotel_Booking_Demand_EDA.ipynb) | Welch t-test/CI cho lead time, chi-square/Cramér's V cho đặt cọc–hủy; giữ trùng; Pipeline Logistic Regression, loại cột trạng thái kết quả. | Q1, Q5, Q6 | Đã có CI và kiểm soát rò rỉ. Nhóm Q1/Q5 đo chênh lệch trong cùng ô điều kiện, dùng bootstrap theo cụm và kiểm tra độ vững. |
+| `Vishwa0611`, [Hotel Booking Cancellations — Project Overview](https://github.com/Vishwa0611/Hotel-Booking-Analysis/blob/b6b28d14b1b674593a0107f1fe496b21239255c2/analysis%20and%20cleaning.ipynb) — GitHub; [raw](https://raw.githubusercontent.com/Vishwa0611/Hotel-Booking-Analysis/b6b28d14b1b674593a0107f1fe496b21239255c2/analysis%20and%20cleaning.ipynb) | EDA lead time, đặt cọc, hủy theo tháng đến; code Logistic Regression/Random Forest, chia ngẫu nhiên phân tầng 80/20. | Q1, Q5, Q6 | Q1 xét hủy sát ngày, Q5 so trong cùng ô. Q6 dự kiến cùng họ mô hình, thêm baseline lớp phổ biến và chia theo thời gian. |
+| Yang & Miao (2024), [Predicting hotel booking cancellations using tree-based neural network](https://doi.org/10.7717/peerj-cs.2473) — bài báo; [toàn văn PDF](https://pdfs.semanticscholar.org/27f8/db8c4e588733206d747538cee2964ed0046d.pdf) | TNN kết hợp cây/mạng nơ-ron trên H1–H2; train/test theo thời gian 75/25, time-series CV; loại country vì rò rỉ. | Q4, Q6 | Chia theo thời gian và rò rỉ từ quốc gia đã được xét. Q4 phân tích liên hệ PRT–hủy; Q6 chưa triển khai, không xây TNN. |
+
+**Phạm vi bổ sung theo Q1–Q6**
+
+| Câu | Phạm vi và cách kiểm chứng của nhóm |
+|---|---|
+| Q1 | Song đã nghiên cứu thời gian hủy. Nhóm xét mọi booking Canceled cho tỷ lệ chung; so có kiểm soát trên lead time ≥ 15 ngày, theo khách sạn/phân khúc, CI và ngưỡng 3/7/14. |
+| Q2 | Chỉ Check-Out có ADR dương; so 181–365 với 0–7 ngày trong cùng khách sạn × tháng-năm × phòng đặt, có CI và kiểm tra giữ ADR = 0. |
+| Q3 | So 09/2015–08/2016 với 09/2016–08/2017 trong cùng tháng × phòng đặt; phân rã thay đổi trong ô và thay đổi cơ cấu trên tập ô chung. |
+| Q4 | So tỷ lệ hủy PRT–khác trong cùng khách sạn × phân khúc, có CI và độ nhạy với dòng trùng; không suy từ số booking hoặc kết luận nhân quả về quốc tịch. |
+| Q5 | Làm rõ hiện tượng Non Refund đã biết bằng so trong cùng khách sạn × phân khúc × lead time; có CI chính, bao phủ và đối chiếu cùng ô/trọng số khi bỏ trùng. |
+| Q6 | Chỉ là kế hoạch: Logistic Regression và mô hình cây, baseline lớp phổ biến, chia theo thời gian, Pipeline và phân tích lỗi. Notebook 03 chưa có code huấn luyện hay kết quả để so hiệu năng. |
+
+Q1 không phải nghiên cứu đầu tiên về thời điểm hủy; mẫu hình Non Refund của Q5 cũng đã được ghi nhận. Các so sánh là liên hệ quan sát. CI theo cụm chỉ phản ánh bất định theo giả định trong notebook; không khắc phục mọi phụ thuộc giữa booking hoặc mọi yếu tố gây nhiễu.
+
+**Giới hạn xác minh:** nội dung Alfred dựa trên bản GitHub cùng tác giả; chưa xác nhận đồng nhất với phiên bản Kaggle hiện tại. Các notebook Kaggle gợi ý khác chưa đọc được code đầy đủ nên không dùng để so sánh kỹ thuật.
+
+**Tài liệu tham khảo học thuật**
+
+- Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief, 22*, 41–49. [DOI: 10.1016/j.dib.2018.11.126](https://doi.org/10.1016/j.dib.2018.11.126).
+- Song, K.-S. (2021). Simultaneous statistical modelling of excess zeros, over/underdispersion, and multimodality with applications in hotel industry. *Journal of Applied Statistics, 48*(9), 1603–1627. [DOI: 10.1080/02664763.2020.1769577](https://doi.org/10.1080/02664763.2020.1769577).
+- Yang, D., & Miao, X. (2024). Predicting hotel booking cancellations using tree-based neural network. *PeerJ Computer Science, 10*, e2473. [DOI: 10.7717/peerj-cs.2473](https://doi.org/10.7717/peerj-cs.2473).
+
+Tác giả/tài khoản, nền tảng và URL notebook được ghi trong bảng; không gán năm phát hành chưa xác minh.
 
 ## 4. Danh sách câu hỏi
 
+Số câu theo `notebooks/02_analysis.ipynb`.
+
 | Câu | Câu hỏi | Tiêu chí D1–D6 | Notebook | Trạng thái |
 |---|---|---|---|---|
-| Q1 | Giữa P1 (09/2015–08/2016) và P2 (09/2016–08/2017), ADR của booking đã lưu trú thay đổi bao nhiêu, và phần thay đổi còn lại khi chuẩn hóa cơ cấu loại phòng đặt × phân khúc × tháng đến là bao nhiêu? | D2, D4, D5, D6 | `02_analysis_questions12.ipynb` | Đã phân tích |
-| Q2 | Chênh lệch tỷ lệ hủy được ghi nhận giữa booking PRT và Foreign đáng tin cậy đến đâu khi kiểm soát khách sạn, phân khúc, đặt cọc và lead time, đồng thời xét dòng trùng và sai lệch ghi nhận quốc gia? | D4, D5, D6 | `02_analysis_questions12.ipynb` | Đã phân tích |
-| Q3 | Trong các booking còn hiệu lực ở đầu ngày D−7 (D = ngày đến dự kiến), bao nhiêu phần trăm bị hủy trong các ngày D−7…D hoặc No-Show, và tỷ lệ này khác nhau thế nào giữa hai khách sạn và các phân khúc khi đã chuẩn hóa theo lead time? | D2, D3, D4, D5, D6 | `02_analysis_questions34.ipynb` | Đã phân tích, đã chạy lại từ kernel sạch |
-| Q4 | Với booking đã lưu trú, ADR của booking đặt trước 181–365 ngày chênh bao nhiêu phần trăm so với booking đặt trước 0–7 ngày khi so trong cùng khách sạn, năm-tháng đến, loại phòng đặt và phân khúc (trên các ô có cả hai nhóm, cùng trọng số ô)? | D3, D4, D5, D6 | `02_analysis_questions34.ipynb` | Đã phân tích, đã chạy lại từ kernel sạch |
-| Q5 | Tỷ lệ hủy 99,4% của booking Non Refund có còn đứng vững khi đếm theo cụm booking suy ra và khi so với booking No Deposit trên cùng tập tầng khách sạn × phân khúc × lead time không? | D2, D3, D4, D5, D6 | `02_analysis_question5.ipynb` | Đã phân tích, đã chạy lại từ kernel sạch |
-| Q6 (ML) | Tại thời điểm tạo booking, chỉ dùng thông tin có sẵn lúc đó, có dự đoán được booking sẽ bị hủy hoặc No-Show không, và tốt hơn mô hình cơ sở bao nhiêu? | – | `03_ml_question.ipynb` | **Chưa triển khai ML**: mới có câu hỏi và kế hoạch thực nghiệm, chưa huấn luyện mô hình, chưa có kết quả |
+| Q1 | Trong các booking `Canceled`, bao nhiêu phần trăm bị hủy trong 0–7 ngày trước ngày nhận phòng dự kiến; tỷ lệ này khác nhau thế nào giữa hai khách sạn và các phân khúc; kết luận có đổi với ngưỡng 3 hoặc 14 ngày không? | D3, D4, D5, D6 | `02_analysis.ipynb` | Đã phân tích |
+| Q2 | Với booking Check-Out có ADR dương, ADR của nhóm đặt trước 181–365 ngày khác bao nhiêu so với nhóm 0–7 ngày khi so trong cùng khách sạn, tháng-năm nhận phòng và loại phòng đặt? | D4, D5, D6 | `02_analysis.ipynb` | Đã phân tích |
+| Q3 | Giữa 09/2015–08/2016 và 09/2016–08/2017, ADR của booking Check-Out có ADR dương thay đổi thế nào ở từng khách sạn, và có nhất quán khi so cùng tháng và cùng loại phòng không? | D2, D4, D5 | `02_analysis.ipynb` | Đã phân tích |
+| Q4 | Tỷ lệ hủy của booking có mã quốc gia `PRT` và mã khác chênh lệch bao nhiêu điểm phần trăm trong cùng khách sạn × phân khúc; kết luận có đổi khi bỏ dòng trùng hoàn toàn không? | D4, D5, D6 | `02_analysis.ipynb` | Đã phân tích |
+| Q5 | Booking `Non Refund` có tỷ lệ hủy cao hơn `No Deposit` bao nhiêu trong cùng khách sạn × phân khúc × nhóm lead time; chênh lệch có nhất quán khi thay đổi cách xử lý dữ liệu không? | D4, D5, D6 | `02_analysis.ipynb` | Đã phân tích |
+| Q6 (ML) | Chỉ với đặc trưng có tại thời điểm dự đoán, Logistic Regression và mô hình cây dự đoán hủy hoặc No-Show tốt hơn mô hình lớp phổ biến đến mức nào? | – | `03_ml_question.ipynb` | **Chưa triển khai**: mới có kế hoạch thực nghiệm, chưa có code huấn luyện hay kết quả |
 
-Các câu phân tích bao phủ 5/6 tiêu chí (D2–D6); D1 (kết hợp với bảng/bộ dữ liệu khác) chưa được dùng. Q3, Q4, Q5 dùng **cụm booking suy ra theo quy tắc** (`src/analysis_utils.py`, `CLUSTER_COLUMNS`: cùng khách sạn, ngày đến, lead time, agent, company, phân khúc, kênh, loại đặt cọc, loại khách; không dùng cột kết quả) làm đơn vị rút mẫu khi bootstrap khoảng tin cậy, vì các dòng giống hệt không độc lập. Cụm **không phải** lô hay đoàn đã được xác nhận (dữ liệu không có mã booking); độ nhạy với ba định nghĩa cụm rộng hơn, trong đó có định nghĩa bỏ `deposit_type`, được báo trong từng notebook.
+Các câu phân tích bao phủ 5/6 tiêu chí (D2–D6); D1 chưa được dùng. Q1–Q5 có khoảng tin cậy bootstrap theo cụm; riêng Q5 chỉ tính CI cho phân tích chính. Cụm là giả định làm việc, không phải mã booking/đoàn khách đã được xác nhận; chi tiết phương pháp nằm trong notebook.
 
 ## 5. Kết quả chính
 
 ### 5.1. Kết quả theo câu hỏi
 
-- **Q1.** ADR trung bình theo booking đã lưu trú tăng 13,82% (City) và 11,69% (Resort) giữa P1 và P2; khi giữ cố định cơ cấu loại phòng đặt × phân khúc × tháng đến, mức tăng chuẩn hóa khoảng 10,6% và 9,6% (xem `02_analysis_questions12.ipynb`).
-- **Q2.** Sau kiểm soát khách sạn, phân khúc, đặt cọc và lead time, OR Mantel–Haenszel của nhóm PRT so với Foreign là 4,91 (CI 95% 4,73–5,09), giảm còn 3,68 khi bỏ dòng trùng. Tỷ lệ hủy chuẩn hóa là 49,7% so với 24,8% (chênh 24,9 điểm %); OR không phải tỷ số xác suất. Độ lớn phụ thuộc vào phân khúc, dòng trùng và khả năng sai lệch ghi nhận quốc gia.
-- **Q3.** Trong 61.762 booking còn hiệu lực ở đầu ngày D−7, 8,62% booking City Hotel và 4,51% booking Resort Hotel bị hủy trong các ngày D−7…D (8 ngày lịch) hoặc No-Show. Chênh lệch City − Resort sau chuẩn hóa theo phân khúc × lead time là 4,24 điểm % (CI 95% theo cụm 3,35–5,11). Trên cùng tập tầng khách sạn × lead time, Groups cao nhất (11,98%) và Offline TA/TO thấp nhất (5,68%) trong cả 9 phương án kiểm tra độ vững, kể cả hai quy ước biên khác cho ngày D−7 (City 7,61–8,74% tùy quy ước).
-- **Q4.** Trên các ô khách sạn × năm-tháng đến × loại phòng đặt × phân khúc có cả hai nhóm, với cùng trọng số ô, booking đặt trước 181–365 ngày có ADR thấp hơn booking đặt trước 0–7 ngày **17,59% ở City (CI 95% theo cụm 15,42–19,23%)** và **15,08% ở Resort (CI 12,91–17,10%)**; các ô này chứa khoảng 57–58% booking 0–7 ngày. Chênh lệch tập trung ở Online TA và Direct. So sánh thô bị mùa vụ làm nhiễu: ở Resort, nếu chỉ cân bằng khách sạn thì đặt sớm lại đắt hơn 17,66%. *Bản trước (23/11/2026, phiên 1) báo −11,61% và −5,92% bằng một phương pháp không so hai nhóm trong cùng điều kiện; kết quả đó đã được thay thế (xem notebook, mục Q4.4).*
-- **Q5.** 14.587 booking Non Refund chỉ thuộc 781 cụm suy ra; 92,7% lượt hủy Non Refund thuộc các cụm bị hủy toàn bộ trong cùng một ngày. So với booking No Deposit có cùng cơ cấu khách sạn × phân khúc × lead time (cùng tập tầng), chênh lệch tỷ lệ hủy là 71,8 điểm % theo dòng (CI 68,4–74,7) và 70,15 điểm % theo cụm; thấp nhất 39,0 điểm % khi thêm mã quốc gia vào tầng. Trong 28 cụm chứa cả hai loại đặt cọc (khi bỏ `deposit_type` khỏi định nghĩa cụm), chênh lệch trong cùng cụm chỉ còn 34,1 điểm % (CI 16,8–51,1).
-- **Q6.** Chưa có kết quả: mô hình chưa được huấn luyện.
+Theo `notebooks/02_analysis.ipynb` (bản 24/11/2026); chi tiết, giả định và hạn chế xem trong notebook.
+
+- **Q1.** 11,94% booking Canceled (5.135 / 43.017) bị hủy trong 0–7 ngày trước ngày đến (City 12,02%, Resort 11,68%). Sau khi so trong cùng phân khúc × nhóm lead time, chênh lệch City − Resort chỉ từ −0,9 đến +1,4 điểm phần trăm và đổi dấu theo ngưỡng 3/7/14 ngày; phân khúc Direct cao hơn các phân khúc khác 8,5–12,8 điểm phần trăm ở cả ba ngưỡng (CI 95% nằm trên 0); Corporate cao hơn ở ngưỡng 3 và 7 ngày nhưng CI rất rộng và chứa 0 ở ngưỡng 14 ngày. Đây là tỷ trọng trong số booking đã hủy, không phải nguy cơ hủy của booking đang còn hiệu lực.
+- **Q2.** Với booking Check-Out có ADR dương, trong cùng khách sạn × tháng-năm × loại phòng, nhóm đặt trước 181–365 ngày có ADR thấp hơn nhóm 0–7 ngày **16,24% ở City (CI 95% −17,52% đến −15,16%)** và **18,34% ở Resort (CI −19,84% đến −16,99%)**. So sánh thô ở Resort cho chiều ngược lại (+17,66%). Nếu giữ booking ADR = 0, chênh lệch còn khoảng −11,2% (City) và −16,3% (Resort). Kết quả không đồng nhất: ở Resort, các ô chiếm 17,5% trọng số (chủ yếu phòng A ngoài mùa hè) có chiều ngược lại.
+- **Q3.** ADR trung bình (booking Check-Out có ADR dương) tăng 13,82% (City) và 11,69% (Resort); tăng ở cả 12 tháng. Trong cùng tháng × loại phòng, mức tăng là 13,23% (CI 12,45–13,98%) và 10,87% (CI 9,65–12,16%); phần cơ cấu tháng × loại phòng trên tập ô chung chỉ −0,03 và +0,36 đơn vị tiền/đêm. Khi giữ cố định thêm phân khúc, mức tăng còn 10,55% và 9,46%.
+- **Q4.** Trong cùng khách sạn × phân khúc, booking mã `PRT` hủy nhiều hơn mã khác **32,83 điểm phần trăm (CI 31,78–33,82)**; khi bỏ dòng trùng còn 17,55 (CI 16,83–18,27), khi chỉ xét No Deposit còn 21,07. Chiều vững, độ lớn không vững.
+- **Q5.** Trong 19 ô khách sạn × phân khúc × lead time có đủ hai nhóm, Non Refund hủy nhiều hơn No Deposit **74,51 điểm phần trăm (CI 95% 71,81–76,38)** (các ô này chứa 98,5% Non Refund nhưng 23,5% No Deposit). Chiều giữ nguyên ở mọi phương án; trên cùng 9 ô, chênh lệch là 73,06 khi giữ và 80,94 khi bỏ dòng trùng. 92,9% booking Non Refund là bản lặp của một dòng xuất hiện trước đó (giống hệt ở cả 32 cột).
+- **Q6.** Chưa có kết quả: `03_ml_question.ipynb` mới có kế hoạch thực nghiệm, chưa có code huấn luyện.
 
 ### 5.2. Phát hiện từ bước khám phá dữ liệu
 
@@ -85,66 +124,97 @@ Các câu phân tích bao phủ 5/6 tiêu chí (D2–D6); D1 (kết hợp với 
 - Dữ liệu có 31.994 dòng trùng (26,8%) nhưng không có mã booking để xác minh, nên nhóm giữ nguyên các dòng này.
 - `reservation_status` và `reservation_status_date` chứa thông tin kết quả của booking, nên không được dùng làm đầu vào cho mô hình dự đoán hủy.
 
-## 6. Cấu trúc thư mục
+## 6. Cấu trúc dự án
 
-```
+### 6.1. Thư mục và tệp chính
+
+```text
 Hotel_Booking_Demand_LTKHDL/
-├── README.md
+├── data/
+│   ├── raw/
+│   │   └── .gitkeep
+│   └── processed/
+│       └── .gitkeep
+├── notebooks/
+│   ├── 01_collection_exploration.ipynb
+│   ├── 02_analysis.ipynb
+│   └── 03_ml_question.ipynb
+├── src/
+│   ├── preprocessing.py
+│   └── analysis_utils.py
+├── .gitignore
 ├── environment.yml
 ├── LLM_USAGE.md
-├── data/
-│   ├── raw/                 # dữ liệu gốc (không đưa lên Git)
-│   └── processed/           # dữ liệu sau xử lý (không đưa lên Git)
-├── src/                     # hàm dùng lại: preprocessing.py (tiền xử lý), analysis_utils.py (phân tích Q1–Q5)
-├── tests/                   # kiểm thử cho src/ (pytest)
-├── notebooks/
-│   ├── 01_collection_exploration.ipynb   # thu thập và khám phá dữ liệu
-│   ├── 02_analysis.ipynb                 # tiền xử lý dùng chung; còn phần phân tích mang số câu cũ
-│   ├── 02_analysis_questions34.ipynb     # Q3, Q4: thời điểm hủy và ADR theo lead time – Võ Đăng Khoa
-│   ├── 02_analysis_questions12.ipynb     # Q1, Q2: ADR giữa hai giai đoạn và quốc gia – Nguyễn Trà My
-│   ├── 02_analysis_question5.ipynb       # câu hỏi Q5
-│   ├── 03_ml_question.ipynb              # câu hỏi Q6 (Machine Learning) – hiện mới có kế hoạch thực nghiệm
-│   └── 04_summary_reflection.ipynb       # tổng kết và phản ánh cá nhân
-└── slides.pdf               # [cần bổ sung]
+└── README.md
 ```
+
+| Thành phần | Nội dung |
+|---|---|
+| `data/raw/` | CSV gốc tải từ Kaggle, được giữ nguyên trong quá trình phân tích. |
+| `data/processed/` | Notebook 02 tạo bản dữ liệu sau tiền xử lý chung và bảng nhật ký các bước xử lý. |
+| `notebooks/` | Notebook 01 trình bày thu thập/EDA; notebook 02 trả lời Q1–Q5 và tổng kết; notebook 03 chứa kế hoạch thực nghiệm Q6, chưa có code huấn luyện. |
+| `src/` | Chứa hai module `preprocessing.py` và `analysis_utils.py` được notebook 02 import; không có tệp `__init__.py`. |
+| `environment.yml` | Tên môi trường Conda và phiên bản các thư viện cần dùng. |
+| `LLM_USAGE.md` | Tệp dành cho nhật ký sử dụng công cụ LLM và cách kiểm chứng nội dung được sử dụng; hiện chưa điền. |
+
+Cây thư mục trên mô tả các tệp được đưa lên Git; `.gitkeep` giữ lại hai thư mục dữ liệu. Các CSV trong `data/raw/` và `data/processed/` được loại khỏi Git theo `.gitignore`. Người chạy tải file raw theo mục 7.2; notebook 02 tạo lại `hotel_bookings_processed.csv` và `preprocessing_audit.csv` trong `data/processed/`.
+
+### 6.2. Các hàm dùng lại trong src
+
+| Module | Hàm | Vai trò |
+|---|---|---|
+| [`preprocessing.py`](src/preprocessing.py) | `report_rows`, `add_arrival_date`, `add_cluster_id` | Báo số dòng sau lọc, tạo ngày nhận phòng và gán mã cụm cho các dòng giống nhau ở các cột gốc. |
+| [`analysis_utils.py`](src/analysis_utils.py) | `matched_gap`, `bootstrap_gap` | So sánh hai nhóm trong cùng ô điều kiện, tổng hợp có trọng số và tính khoảng tin cậy bootstrap theo cụm. |
+
+Notebook 02 giữ các bước lọc theo từng câu hỏi, lời gọi hàm, bảng kết quả, biểu đồ và diễn giải. Các hàm hỗ trợ nằm trong `src/`; việc import không tự đọc, ghi hoặc thay đổi dữ liệu. Notebook truyền danh sách cột gốc, số lần bootstrap và random seed cho những hàm cần các thông tin này.
+
+Thư mục `src/` không cần tệp `__init__.py` trong cấu trúc hiện tại: Python 3.11 hỗ trợ import qua namespace package. Ô thiết lập của notebook 02 thêm thư mục gốc dự án vào `sys.path`, sau đó import các hàm từ `src.preprocessing` và `src.analysis_utils`.
 
 ## 7. Cách chạy project
 
 ### 7.1. Tạo môi trường
+
+Cần cài Miniconda hoặc Anaconda và dùng terminal có lệnh `conda`. Từ thư mục gốc chứa `environment.yml`:
 
 ```bash
 conda env create -f environment.yml
 conda activate hotel-booking-demand
 ```
 
+Tên môi trường khớp với `environment.yml` (Python 3.11 và các phiên bản thư viện cố định). Lần rà soát này kiểm tra cấu hình, chưa tạo lại môi trường Conda.
+
 ### 7.2. Tải dữ liệu
 
-File dữ liệu không được đưa lên Git. Tải file `hotel_bookings.csv` theo một trong hai cách sau và đặt vào thư mục `data/raw/`:
+Tải `hotel_bookings.csv` từ [dataset của Jesse Mostipak trên Kaggle](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand), giải nén và đặt vào `data/raw/`. Đường dẫn từ thư mục gốc phải là `data/raw/hotel_bookings.csv`; không đưa CSV lớn lên Git. Nếu file đã có đúng vị trí thì bỏ qua bước tải.
 
-- **Cách 1:** tải thủ công từ trang Kaggle ở mục 3.2, giải nén và chép file `hotel_bookings.csv` vào `data/raw/`.
-- **Cách 2:** dùng Kaggle API (cần cấu hình `kaggle.json` trước):
+Hướng dẫn dùng tải thủ công vì Kaggle CLI không được khai báo trong `environment.yml`.
 
-```bash
-kaggle datasets download -d jessemostipak/hotel-booking-demand -p data/raw --unzip
-```
+### 7.3. Chạy notebook
 
-Sau khi tải, đường dẫn file phải là `data/raw/hotel_bookings.csv`.
-
-### 7.3. Chạy các notebook
-
-Mở Jupyter từ thư mục gốc của project và chạy lần lượt theo thứ tự (Restart & Run All cho từng notebook):
-
-1. `notebooks/01_collection_exploration.ipynb` – thu thập và khám phá dữ liệu.
-2. `notebooks/02_analysis.ipynb` – chạy phần tiền xử lý để tạo `data/processed/` trước các notebook câu hỏi. Phần phân tích B, C trong file này còn dùng số câu cũ; danh sách câu hỏi và phân công hiện tại theo hai notebook `questions12`, `questions34` bên dưới.
-3. `notebooks/02_analysis_questions12.ipynb` (Q1, Q2 – Nguyễn Trà My), `notebooks/02_analysis_questions34.ipynb` (Q3, Q4 – Võ Đăng Khoa), `notebooks/02_analysis_question5.ipynb` (Q5 – Trần Nhật Nam).
-4. `notebooks/03_ml_question.ipynb` – câu hỏi Q6 (Machine Learning). Hiện notebook chỉ gồm kế hoạch thực nghiệm (Markdown), chưa có code để chạy.
-5. `notebooks/04_summary_reflection.ipynb` – tổng kết kết quả và phản ánh cá nhân.
+Sau khi kích hoạt môi trường, từ thư mục gốc mở Jupyter trong `notebooks/`:
 
 ```bash
+cd notebooks
 jupyter notebook
-python -m pytest tests -q    # (tùy chọn) kiểm thử các hàm trong src/
 ```
+
+Chọn kernel Python của môi trường vừa kích hoạt, rồi dùng **Kernel → Restart & Run All** theo thứ tự:
+
+1. `01_collection_exploration.ipynb` — đọc dữ liệu raw và khám phá dữ liệu.
+2. `02_analysis.ipynb` — tự đọc raw, chạy tiền xử lý chung và phân tích Q1–Q5. Notebook tạo `data/processed/hotel_bookings_processed.csv` và `preprocessing_audit.csv` tính từ thư mục gốc, rồi đọc lại để kiểm tra bản lưu.
+
+Notebook 01 không tạo file processed và notebook 02 không phụ thuộc biến trong kernel của notebook 01. Giữ nguyên vị trí thư mục `src/` để notebook 02 import được các hàm hỗ trợ; không cần chạy hai module Python riêng. Notebook 02 hỗ trợ mở từ thư mục gốc hoặc `notebooks/`. Q6 chưa triển khai, nên thứ tự chạy và phụ thuộc dữ liệu của Q6 sẽ được bổ sung khi có code.
 
 ## 8. Sử dụng công cụ LLM
 
-Các lần sử dụng công cụ LLM được ghi lại trong [`LLM_USAGE.md`](LLM_USAGE.md), gồm công cụ đã dùng, nội dung đã hỏi và cách nhóm sử dụng hoặc chỉnh sửa câu trả lời.
+[`LLM_USAGE.md`](LLM_USAGE.md) là tệp dành cho nhật ký sử dụng công cụ LLM, hiện chưa có nội dung. Nhóm cần bổ sung công cụ đã dùng, nội dung đã hỏi, phần được sử dụng, cách kiểm tra và chỉnh sửa câu trả lời, phù hợp với quá trình thực hiện thực tế.
+
+## 9. Trạng thái hoàn thiện
+
+| Hạng mục | Trạng thái đã kiểm tra và việc cần làm |
+|---|---|
+| Q6 — Machine Learning | `03_ml_question.ipynb` giữ bản kế hoạch trước đợt gộp notebook. Cần cập nhật các tham chiếu tới notebook, hàm và dữ liệu dẫn xuất cũ, sau đó triển khai, đánh giá mô hình và phân tích lỗi theo đề bài. |
+| Tổng kết/phản ánh | Tổng hợp kết quả, hạn chế và hướng phát triển nằm tại mục 4.1–4.2 trong notebook 02. Phần 4.3 đã có nội dung của Võ Đăng Khoa; hai thành viên còn lại cần tự bổ sung, và cả nhóm cập nhật tổng kết sau khi hoàn thành Q6. |
+| Thông tin thành viên | MSSV của cả ba thành viên còn thiếu; sinh viên điền và xác nhận phân công Q1–Q6 ở mục 2. |
+| Slide | Chưa có `slides.pdf`; cần chuẩn bị theo yêu cầu nộp bài. |
+| Nhật ký LLM | `LLM_USAGE.md` hiện rỗng; cần ghi lại các lần sử dụng thực tế và đối chiếu với phản ánh cá nhân. |
