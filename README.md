@@ -25,7 +25,7 @@ Mỗi thành viên phụ trách 2 câu hỏi; Q6 được trả lời bằng mô
 | Q5 | Trần Nhật Nam | Phân tích | `02_analysis.ipynb` |
 | Q6 | Trần Nhật Nam | Machine Learning | `03_ml_question.ipynb` |
 
-> **Trạng thái (25/11/2026):** Q1–Q5 đã có trong `02_analysis.ipynb`, và Q6 đã được triển khai, đánh giá trong `03_ml_question.ipynb`. Các hàm hỗ trợ được import từ `src/`. Phần phản ánh cá nhân ở mục 4.3 của `02_analysis.ipynb` chưa hoàn thiện cho tất cả thành viên. Danh sách việc cần hoàn thành ở mục 9.
+> **Trạng thái (26/11/2026):** Q1–Q5 đã có trong `02_analysis.ipynb`, và Q6 đã được triển khai, kiểm định và cập nhật theo lịch triển khai nhân quả trong `03_ml_question.ipynb`. Các hàm hỗ trợ được import từ `src/`. Phần phản ánh cá nhân ở mục 4.3 của `02_analysis.ipynb` chưa hoàn thiện cho tất cả thành viên. Danh sách việc cần hoàn thành ở mục 9.
 
 **Công việc chung của cả nhóm:** tổng kết tại mục 4 của `02_analysis.ipynb` (mỗi thành viên tự viết phần phản ánh ở mục 4.3), README, `environment.yml`, `LLM_USAGE.md` và slide thuyết trình.
 
@@ -74,7 +74,7 @@ Hotel Booking Demand đã có nhiều phân tích về ADR, mùa vụ và hủy 
 | Q3 | So 09/2015–08/2016 với 09/2016–08/2017 trong cùng tháng × phòng đặt; phân rã thay đổi trong ô và thay đổi cơ cấu trên tập ô chung. |
 | Q4 | So tỷ lệ hủy PRT–khác trong cùng khách sạn × phân khúc, có CI và độ nhạy với dòng trùng; không suy từ số booking hoặc kết luận nhân quả về quốc tịch. |
 | Q5 | Làm rõ hiện tượng Non Refund đã biết bằng so trong cùng khách sạn × phân khúc × lead time; có CI chính, bao phủ và đối chiếu cùng ô/trọng số khi bỏ trùng. |
-| Q6 | Triển khai `DummyClassifier`, `LogisticRegression` và `RandomForestClassifier` trong `Pipeline`; chia Train/Val/Test theo thời gian, CV theo tháng trên Train, chọn ngưỡng trên Val và đánh giá Test 1 lần kèm độ nhạy bỏ trùng và phân tích lỗi. |
+| Q6 | Triển khai `DummyClassifier` (`most_frequent`, `always_cancel`, `prior`), `LogisticRegression` và `RandomForestClassifier` trong `Pipeline`; chia Train/Val/Test và 4-fold CV theo lịch triển khai nhân quả (`T_val = 2016-07-01`, `T_test = 2017-01-01`), chọn ngưỡng trên Val, kiểm tra độ nhạy snapshot/dòng trùng và phân tích lỗi. |
 
 Q1 không phải nghiên cứu đầu tiên về thời điểm hủy; mẫu hình Non Refund của Q5 cũng đã được ghi nhận. Các so sánh là liên hệ quan sát. CI theo cụm chỉ phản ánh bất định theo giả định trong notebook; không khắc phục mọi phụ thuộc giữa booking hoặc mọi yếu tố gây nhiễu.
 
@@ -107,14 +107,14 @@ Các câu phân tích bao phủ 5/6 tiêu chí (D2–D6); D1 chưa được dùn
 
 ### 5.1. Kết quả theo câu hỏi
 
-Q1–Q5 theo `notebooks/02_analysis.ipynb` (bản 24/11/2026); Q6 theo `notebooks/03_ml_question.ipynb` (bản 25/11/2026); chi tiết, giả định và hạn chế xem trong từng notebook.
+Q1–Q5 theo `notebooks/02_analysis.ipynb` (bản 24/11/2026); Q6 theo `notebooks/03_ml_question.ipynb` (bản 26/11/2026); chi tiết, giả định và hạn chế xem trong từng notebook.
 
 - **Q1.** 11,94% booking Canceled (5.135 / 43.017) bị hủy trong 0–7 ngày trước ngày đến (City 12,02%, Resort 11,68%). Sau khi so trong cùng phân khúc × nhóm lead time, chênh lệch City − Resort chỉ từ −0,9 đến +1,4 điểm phần trăm và đổi dấu theo ngưỡng 3/7/14 ngày; phân khúc Direct cao hơn các phân khúc khác 8,5–12,8 điểm phần trăm ở cả ba ngưỡng (CI 95% nằm trên 0); Corporate cao hơn ở ngưỡng 3 và 7 ngày nhưng CI rất rộng và chứa 0 ở ngưỡng 14 ngày. Đây là tỷ trọng trong số booking đã hủy, không phải nguy cơ hủy của booking đang còn hiệu lực.
 - **Q2.** Với booking Check-Out có ADR dương, trong cùng khách sạn × tháng-năm × loại phòng, nhóm đặt trước 181–365 ngày có ADR thấp hơn nhóm 0–7 ngày **16,24% ở City (CI 95% −17,52% đến −15,16%)** và **18,34% ở Resort (CI −19,84% đến −16,99%)**. So sánh thô ở Resort cho chiều ngược lại (+17,66%). Nếu giữ booking ADR = 0, chênh lệch còn khoảng −11,2% (City) và −16,3% (Resort). Kết quả không đồng nhất: ở Resort, các ô chiếm 17,5% trọng số (chủ yếu phòng A ngoài mùa hè) có chiều ngược lại.
 - **Q3.** ADR trung bình (booking Check-Out có ADR dương) tăng 13,82% (City) và 11,69% (Resort); tăng ở cả 12 tháng. Trong cùng tháng × loại phòng, mức tăng là 13,23% (CI 12,45–13,98%) và 10,87% (CI 9,65–12,16%); phần cơ cấu tháng × loại phòng trên tập ô chung chỉ −0,03 và +0,36 đơn vị tiền/đêm. Khi giữ cố định thêm phân khúc, mức tăng còn 10,55% và 9,46%.
 - **Q4.** Trong cùng khách sạn × phân khúc, booking mã `PRT` hủy nhiều hơn mã khác **32,83 điểm phần trăm (CI 31,78–33,82)**; khi bỏ dòng trùng còn 17,55 (CI 16,83–18,27), khi chỉ xét No Deposit còn 21,07. Chiều vững, độ lớn không vững.
 - **Q5.** Trong 19 ô khách sạn × phân khúc × lead time có đủ hai nhóm, Non Refund hủy nhiều hơn No Deposit **74,51 điểm phần trăm (CI 95% 71,81–76,38)** (các ô này chứa 98,5% Non Refund nhưng 23,5% No Deposit). Chiều giữ nguyên ở mọi phương án; trên cùng 9 ô, chênh lệch là 73,06 khi giữ và 80,94 khi bỏ dòng trùng. 92,9% booking Non Refund là bản lặp của một dòng xuất hiện trước đó (giống hệt ở cả 32 cột).
-- **Q6.** Trên tập Test (32.829 booking, tỷ lệ hủy 40,01%), mô hình chính được chọn là `RandomForestClassifier` (Bộ A — chỉ dùng thông tin chắc chắn có lúc đặt, ngưỡng `t = 0,29`) đạt **F1 = 0,671** (**Precision = 0,559**, **Recall = 0,840**, **PR-AUC = 0,750**, **ROC-AUC = 0,792**), vượt xa baseline `DummyClassifier` (`F1 = 0,000`, `PR-AUC = 0,400`) và nhỉnh hơn `LogisticRegression` Bộ A (`t = 0,30`: `F1 = 0,659`, `PR-AUC = 0,707`). Khi thêm 5 biến chưa chắc chắn thời điểm ghi nhận (Bộ B), hiệu năng tăng lên `F1 = 0,728–0,732` (`PR-AUC = 0,822–0,824`) và `deposit_type`, `country`, `total_of_special_requests` dẫn đầu Permutation Importance. Khi bỏ dòng trùng 32 cột (25.556 dòng) trên Test, kết quả Bộ A giảm xuống `F1 = 0,603` (`PR-AUC = 0,572`), và khi gán trọng số mỗi cụm đầu vào = 1 còn `F1 = 0,613` (`PR-AUC = 0,585`).
+- **Q6.** Theo lịch triển khai nhân quả (`T_val = 2016-07-01`, `T_test = 2017-01-01`), trên tập Test gồm 26.565 booking được tạo từ 01/01/2017 (tỷ lệ hủy 31,63%; 0 booking tạo hoặc hủy trước mốc Test), mô hình chính được chọn từ Validation là `RandomForestClassifier` với Bộ A (24 đặc trưng giả định sẵn có lúc đặt theo phân tầng rủi ro snapshot, ngưỡng `t = 0,25`) đạt **F1 = 0,591** (**Precision = 0,460**, **Recall = 0,826**, **Average Precision = 0,594**, **ROC-AUC = 0,755**), vượt xa `DummyClassifier` lớp phổ biến (`F1 = 0,000`, `AP = 0,316`), vượt mốc luôn đoán hủy (`F1 = 0,481`) và nhỉnh hơn `LogisticRegression` Bộ A (`t = 0,22`: `F1 = 0,573`, `AP = 0,572`). Khi thêm 5 biến rủi ro cập nhật cao hơn (Bộ B), hiệu năng tăng lên `F1 = 0,618–0,625` (`AP = 0,691–0,712`) với `country`, `lead_time`, `total_of_special_requests`, `agent`, `deposit_type` dẫn đầu Permutation Importance. Kiểm tra độ nhạy cho thấy mô hình giữ vững trên tập con `booking_changes == 0` (`ROC-AUC = 0,754`, `F1 = 0,620`, `AP = 0,626`, tỷ lệ hủy `34,93%`) và khi bỏ 2 cột lịch sử `previous_*` (`F1 = 0,604`, `AP = 0,608`, `ROC-AUC = 0,763`), trong khi bỏ dòng trùng 32 cột (23.045 dòng, tỷ lệ hủy `27,76%`) hoặc gán trọng số cụm = 1 (tỷ lệ hủy `28,22%`) làm F1 còn `0,544–0,546` (`AP = 0,444–0,449`). Kết quả mang tính có điều kiện do CSV là snapshot PMS gần ngày đến và dữ liệu dừng ở ngày đến 31/08/2017 (`lead_time` Test tối đa 241 ngày).
 
 ### 5.2. Phát hiện từ bước khám phá dữ liệu
 
@@ -202,7 +202,7 @@ Chọn kernel Python của môi trường vừa kích hoạt, rồi dùng **Kern
 
 1. `01_collection_exploration.ipynb` — đọc dữ liệu raw và khám phá dữ liệu.
 2. `02_analysis.ipynb` — tự đọc raw, chạy tiền xử lý chung và phân tích Q1–Q5. Notebook tạo `data/processed/hotel_bookings_processed.csv` và `preprocessing_audit.csv` tính từ thư mục gốc, rồi đọc lại để kiểm tra bản lưu.
-3. `03_ml_question.ipynb` — đọc `data/processed/hotel_bookings_processed.csv` (tạo từ bước 2.3 của notebook 02), chia Train/Validation/Test theo thời gian, dựng `Pipeline`, huấn luyện, đánh giá và trả lời Q6.
+3. `03_ml_question.ipynb` — đọc `data/processed/hotel_bookings_processed.csv` (tạo từ bước 2.3 của notebook 02), chia Train/Validation/Test và CV theo lịch triển khai nhân quả, dựng `Pipeline`, huấn luyện, kiểm tra độ nhạy, đánh giá và trả lời Q6.
 
 Notebook 01 không tạo file processed và notebook 02 không phụ thuộc biến trong kernel của notebook 01; notebook 03 chỉ phụ thuộc vào `data/processed/hotel_bookings_processed.csv` được tạo từ mục 2.3 của notebook 02. Giữ nguyên vị trí thư mục `src/` để notebook 02 và 03 import được các hàm hỗ trợ; không cần chạy hai module Python riêng. Cả notebook 02 và 03 đều hỗ trợ mở từ thư mục gốc hoặc `notebooks/`.
 
