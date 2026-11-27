@@ -22,7 +22,7 @@ RAW_COLUMNS = [
 # CSV không lưu kiểu dữ liệu: các cột dưới đây phải được khai báo lại khi đọc file processed
 PROCESSED_DTYPES = {'children': 'Int64', 'total_guests': 'Int64',
                     'agent': str, 'company': str}          # agent, company là mã phân loại
-PROCESSED_DATE_COLUMNS = ['arrival_date', 'reservation_status_date_dt']
+PROCESSED_DATE_COLUMNS = ['arrival_date', 'reservation_status_date']
 
 
 def load_processed(path):
