@@ -151,19 +151,19 @@ Hotel_Booking_Demand_LTKHDL/
 | Thành phần | Nội dung |
 |---|---|
 | `data/raw/` | CSV gốc tải từ Kaggle, được giữ nguyên trong quá trình phân tích. |
-| `data/processed/` | Notebook 02 tạo bản dữ liệu sau tiền xử lý chung và bảng nhật ký các bước xử lý. |
+| `data/processed/` | Notebook 02 (mục 2) tạo `hotel_bookings_processed.csv`: dữ liệu tiền xử lý nền tảng gồm 119.390 dòng × 44 cột (32 cột gốc, trong đó `children` đổi sang `Int64`, `agent`/`company` sang mã chuỗi; thêm 12 cột ngày tháng, `meal_clean`, cờ thiếu, cờ/mã dòng trùng và biến dẫn xuất mức dòng). File không xóa dòng, không điền giá trị thiếu; đọc lại bằng `load_processed` để giữ đúng kiểu. |
 | `notebooks/` | Notebook 01 trình bày thu thập/EDA; notebook 02 trả lời Q1–Q5 và tổng kết; notebook 03 triển khai và đánh giá mô hình ML trả lời Q6. |
 | `src/` | Chứa hai module `preprocessing.py` và `analysis_utils.py` được notebook 02 và 03 import; không có tệp `__init__.py`. |
 | `environment.yml` | Tên môi trường Conda và phiên bản các thư viện cần dùng. |
 | `LLM_USAGE.md` | Nhật ký sử dụng công cụ LLM và cách kiểm chứng nội dung được sử dụng. |
 
-Cây thư mục trên mô tả các tệp được đưa lên Git; `.gitkeep` giữ lại hai thư mục dữ liệu. Các CSV trong `data/raw/` và `data/processed/` được loại khỏi Git theo `.gitignore`. Người chạy tải file raw theo mục 7.2; notebook 02 tạo lại `hotel_bookings_processed.csv` và `preprocessing_audit.csv` trong `data/processed/`.
+Cây thư mục trên mô tả các tệp được đưa lên Git; `.gitkeep` giữ lại hai thư mục dữ liệu. Các CSV trong `data/raw/` và `data/processed/` được loại khỏi Git theo `.gitignore`. Người chạy tải file raw theo mục 7.2; notebook 02 tạo lại `hotel_bookings_processed.csv` trong `data/processed/`.
 
 ### 6.2. Các hàm dùng lại trong src
 
 | Module | Hàm | Vai trò |
 |---|---|---|
-| [`preprocessing.py`](src/preprocessing.py) | `report_rows`, `add_arrival_date`, `add_cluster_id`, `MONTH_NUMBER` | Báo số dòng sau lọc, tạo ngày/số tháng nhận phòng và gán mã cụm cho các dòng giống nhau ở các cột gốc. |
+| [`preprocessing.py`](src/preprocessing.py) | `report_rows`, `add_arrival_date`, `add_cluster_id`, `load_processed`, `RAW_COLUMNS`, `MONTH_NUMBER` | Báo số dòng sau lọc, tạo ngày nhận phòng, gán mã cụm cho các dòng giống nhau ở 32 cột gốc, và đọc lại file processed với đúng kiểu dữ liệu (`Int64`, mã chuỗi, ngày tháng). |
 | [`analysis_utils.py`](src/analysis_utils.py) | `matched_gap`, `bootstrap_gap` | So sánh hai nhóm trong cùng ô điều kiện, tổng hợp có trọng số và tính khoảng tin cậy bootstrap theo cụm. |
 
 Notebook 02 giữ các bước lọc theo từng câu hỏi, lời gọi hàm, bảng kết quả, biểu đồ và diễn giải. Các hàm hỗ trợ nằm trong `src/`; việc import không tự đọc, ghi hoặc thay đổi dữ liệu. Notebook truyền danh sách cột gốc, số lần bootstrap và random seed cho những hàm cần các thông tin này.
@@ -201,8 +201,8 @@ jupyter notebook
 Chọn kernel Python của môi trường vừa kích hoạt, rồi dùng **Kernel → Restart & Run All** theo thứ tự:
 
 1. `01_collection_exploration.ipynb` — đọc dữ liệu raw và khám phá dữ liệu.
-2. `02_analysis.ipynb` — tự đọc raw, chạy tiền xử lý chung và phân tích Q1–Q5. Notebook tạo `data/processed/hotel_bookings_processed.csv` và `preprocessing_audit.csv` tính từ thư mục gốc, rồi đọc lại để kiểm tra bản lưu.
-3. `03_ml_question.ipynb` — đọc `data/processed/hotel_bookings_processed.csv` (tạo từ bước 2.3 của notebook 02), chia Train/Validation/Test và CV theo lịch triển khai nhân quả, dựng `Pipeline`, huấn luyện, kiểm tra độ nhạy, đánh giá và trả lời Q6.
+2. `02_analysis.ipynb` — tự đọc raw, chạy tiền xử lý nền tảng (mục 2) và phân tích Q1–Q5. Notebook tạo `data/processed/hotel_bookings_processed.csv` tính từ thư mục gốc, đọc lại bằng `load_processed` để kiểm tra bản lưu, rồi Q1–Q5 dùng bản đọc lại này.
+3. `03_ml_question.ipynb` — đọc `data/processed/hotel_bookings_processed.csv` (tạo từ mục 2.3 của notebook 02) bằng `load_processed`, kiểm tra các biến dẫn xuất có sẵn, chia Train/Validation/Test và CV theo lịch triển khai nhân quả, dựng `Pipeline`, huấn luyện, kiểm tra độ nhạy, đánh giá và trả lời Q6.
 
 Notebook 01 không tạo file processed và notebook 02 không phụ thuộc biến trong kernel của notebook 01; notebook 03 chỉ phụ thuộc vào `data/processed/hotel_bookings_processed.csv` được tạo từ mục 2.3 của notebook 02. Giữ nguyên vị trí thư mục `src/` để notebook 02 và 03 import được các hàm hỗ trợ; không cần chạy hai module Python riêng. Cả notebook 02 và 03 đều hỗ trợ mở từ thư mục gốc hoặc `notebooks/`.
 
