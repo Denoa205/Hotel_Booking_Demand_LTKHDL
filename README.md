@@ -90,7 +90,7 @@ Nhóm chọn dữ liệu để tìm hiểu các mẫu hình đặt/hủy phòng 
 
 ### 4.4. Phản ánh cá nhân 
 
-#### Nguyễn Trà My — 231020300
+#### Nguyễn Trà My — 23120300
 
 **Phần việc:** thu thập và khám phá dữ liệu; Q1, Q2.
 
