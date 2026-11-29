@@ -108,14 +108,15 @@ Nhóm chọn dữ liệu để tìm hiểu các mẫu hình đặt/hủy phòng 
 - **Cách vượt qua:** Em kiểm tra ý nghĩa từng thuộc tính trước khi xử lý, giữ lại các giá trị thiếu và dòng giống hệt khi chưa đủ căn cứ loại bỏ. Đồng thời, em thực hiện so sánh trong cùng điều kiện và kiểm tra độ vững của kết quả khi thay đổi cách xử lý dữ liệu.
 - **Điều học được:** Em hiểu rõ hơn về quy trình tiền xử lý dữ liệu, cách sử dụng pandas, quản lý dữ liệu dùng chung, phương pháp Bootstrap, trọng số và khoảng tin cậy 95%. Em cũng học được cách hạn chế ảnh hưởng của các yếu tố gây nhiễu và không đưa ra kết luận vượt quá bằng chứng dữ liệu.
 - **Sử dụng LLM:** Em sử dụng ChatGPT để tìm hiểu các kiến thức về tiền xử lý dữ liệu, phương pháp thống kê để trả lời câu hỏi Q3, Q4. Em dùng Claude để tham khảo cách tổ chức notebook và các thao tác pandas. Và em dùng Codex để kiểm tra lỗi code, tính nhất quán của dữ liệu và sự tương thích giữa các notebook.
+
 #### Trần Nhật Nam — 24120387
 
 **Phần việc:** Q5, Q6.
 
-- **Khó khăn:** [Tự điền.]
-- **Cách vượt qua:** [Tự điền.]
-- **Điều học được:** [Tự điền.]
-- **Sử dụng LLM:** [Tự điền công cụ, nội dung đã hỏi và cách kiểm chứng; ghi rõ nếu không sử dụng.]
+- **Khó khăn:** Ở Q6, em gặp khó khăn lớn nhất ở chỗ chia tập theo ngày đến ban đầu làm nhiều booking trong Test thực ra được đặt trước mốc mô hình, cũng như dữ liệu CSV là snapshot nên khó khẳng định tuyệt đối mọi biến đều giữ nguyên từ lúc đặt. Ngoài ra, việc tinh chỉnh mô hình song song lồng nhau làm notebook chạy chậm và ngưỡng xác suất mặc định không phù hợp khi lớp mất cân bằng.
+- **Cách vượt qua:** Em khắc phục bằng cách chuyển sang chia tập và 4-fold CV theo lịch triển khai nhân quả (`expected_checkout < T` và `booking_date >= T`), phân tầng rủi ro snapshot cho Bộ A kèm kiểm tra độ nhạy (`booking_changes == 0`, bỏ `previous_*`). Đồng thời, em tắt song song lồng nhau ở `RandomForestClassifier`, chọn ngưỡng xác suất trên Validation và rút gọn phần code trong notebook mà vẫn giữ nguyên kết quả.
+- **Điều học được:** Qua quá trình thực hiện Q6, em hiểu rõ hơn cách đóng gói điền thiếu, mã hóa, chuẩn hóa và gộp mức hiếm vào scikit-learn Pipeline chỉ fit trên Train, đồng thời nhận ra sự khác biệt giữa chia theo ngày đến và lịch triển khai thật khi dự đoán lúc tạo booking. Em cũng nắm được cách dùng Precision, Recall, F1 và Average Precision (AP) thay cho Accuracy khi lớp mất cân bằng, biết kiểm tra ảnh hưởng của tỷ lệ lớp và dòng trùng, phân tích lỗi theo nhóm con và đọc permutation importance cũng như hệ số log-odds một cách thận trọng.
+- **Sử dụng LLM:** Trong quá trình thực hiện Q6, em sử dụng Antigravity (Gemini) để hỗ trợ giải thích khái niệm, rà soát lỗi rò rỉ thời gian và giả định snapshot, gợi ý cấu trúc Pipeline, CV theo lịch triển khai nhân quả, phân tích lỗi, sửa lỗi chạy chậm với GridSearchCV và rút gọn mã nguồn. Mọi ô code trong notebook đều do em tự kiểm tra, tự chạy lại từ kernel sạch và đối chiếu phần kết luận dựa trên kết quả thực tế (chi tiết ghi trong `LLM_USAGE.md`).
 
 <a id="tham-khao"></a>
 ## 5. Notebook công khai liên quan
