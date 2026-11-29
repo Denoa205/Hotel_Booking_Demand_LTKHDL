@@ -18,7 +18,7 @@ Dự án tìm hiểu thời điểm hủy phòng, mối liên hệ giữa thời
 
 | MSSV | Họ và tên | Phần việc phụ trách |
 |---|---|---|
-| 231020300 | Nguyễn Trà My | Thu thập và khám phá dữ liệu; Câu hỏi 1 và 2 |
+| 23120300 | Nguyễn Trà My | Thu thập và khám phá dữ liệu; Câu hỏi 1 và 2 |
 | 23120286 | Võ Đăng Khoa | Tiền xử lý chung; Câu hỏi 3 và 4 |
 | 24120387 | Trần Nhật Nam | Câu hỏi 5 và 6 |
 
@@ -98,7 +98,7 @@ Nhóm chọn dữ liệu để tìm hiểu các mẫu hình đặt/hủy phòng 
 - **Khó khăn:** Em gặp khó khăn khi phân biệt giá trị ngoại lai thật với giá trị bất thường do ghi nhận, và khi so sánh dữ liệu vì số liệu thô dễ gây hiểu nhầm do bị nhiễu bởi các yếu tố khác
 - **Cách vượt qua:** Em xử lý bằng cách đối chiếu nhiều tiêu chí (IQR, z-score, ý nghĩa của từng cột) và so sánh trong cùng điều kiện, rồi thử đổi cách chia nhóm để kiểm tra lại kết quả.
 - **Điều học được:** Em hiểu rõ hơn cách kiểm tra chất lượng dữ liệu trước khi phân tích, cách dùng pandas để nhóm và so sánh dữ liệu, và ý nghĩa của khoảng tin cậy bootstrap. Em nhận ra số liệu thô dễ dẫn đến kết luận sai nếu không kiểm soát các yếu tố gây nhiễu, và cần nói rõ hạn chế của kết quả.
-- **Sử dụng LLM:** Trong quá trình thực hiện phần khám phá dữ liệu, Q1 và Q2, em có sử dụng Claude để tham khảo các khái niệm liên quan đến phân tích dữ liệu như IQR, z-score, bootstrap theo cụm và khoảng tin cậy. Em cũng tham khảo cách tổ chức notebook sao cho người đọc dễ theo dõi, cũng như cách dùng một số hàm trong pandas để tạo biến, phân nhóm và kiểm tra độ nhạy khi đổi ngưỡng, và giải thích lỗi trong mã Python.
+- **Sử dụng LLM:** Trong quá trình thực hiện phần khám phá dữ liệu, Q1 và Q2, em có sử dụng ChatGPT, Claude, Codex để tham khảo các khái niệm liên quan đến phân tích dữ liệu như IQR, z-score, bootstrap theo cụm và khoảng tin cậy. Em cũng tham khảo cách tổ chức notebook sao cho người đọc dễ theo dõi, cũng như cách dùng một số hàm trong pandas để tạo biến, phân nhóm và kiểm tra độ nhạy khi đổi ngưỡng, và giải thích lỗi trong mã Python.
 
 #### Võ Đăng Khoa — 23120286
 
