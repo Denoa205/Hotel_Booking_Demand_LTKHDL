@@ -22,6 +22,7 @@ Dự án tìm hiểu thời điểm hủy phòng, mối liên hệ giữa thời
 | 23120286 | Võ Đăng Khoa | Tiền xử lý chung; Câu hỏi 3 và 4; Làm slide |
 | 24120387 | Trần Nhật Nam | Câu hỏi 5 và 6; Làm slide |
 
+**Link GitHub:** [Hotel Booking Demand](https://github.com/Denoa205/Hotel_Booking_Demand_LTKHDL.git)
 <a id="du-lieu"></a>
 ## 2. Bộ dữ liệu
 
