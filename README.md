@@ -60,15 +60,15 @@ Nhóm chọn dữ liệu để tìm hiểu các mẫu hình đặt/hủy phòng 
 
 ### 4.1. Năm phát hiện chính
 
-1. **Q1 — Hủy sát ngày chiếm 11,94% trong số booking đã hủy.** Có **5.135/43.017 booking Canceled** bị hủy khi còn tối đa bảy ngày trước ngày nhận phòng. Tỷ trọng của City là 12,02%, Resort 11,68%; chiều chênh lệch đổi khi thay ngưỡng 3/7/14 ngày. Khi chia theo lead time, từ 31 ngày trở lên, Direct cao hơn Online TA, Offline TA/TO và Groups theo các CI riêng lẻ; tại 15–30 ngày, chỉ chênh lệch với Online TA có CI không chứa 0. Đây là tỷ trọng trong số booking đã hủy, không phải nguy cơ hủy của booking đang còn hiệu lực.
+1. **Q1 — Hủy sát ngày chỉ chiếm một phần nhỏ trong số booking đã hủy.** Tỷ trọng này khác nhau giữa các phân khúc và thay đổi theo cách xác định thời điểm sát ngày.
 
-2. **Q2 — ADR đặt sớm thấp hơn sau khi so trong cùng điều kiện, nhưng so thô ở Resort cho chiều ngược lại.** Với booking Check-Out có ADR dương, nhóm 181–365 ngày thấp hơn nhóm 0–7 ngày **18,70 đơn vị tiền/đêm ở City** (CI 95%: −20,25 đến −17,36), tương đương **16,2%**; tại Resort thấp hơn **17,17** (CI: −18,70 đến −15,86), tương đương **18,3%**. So thô ở Resort lại cho nhóm đặt sớm cao hơn 17,7%. Kết luận chung không áp dụng đồng đều cho các phân khúc; Groups tại Resort có chiều ngược lại.
+2. **Q2 — Booking đặt sớm có ADR thấp hơn khi so sánh trong cùng điều kiện.** Tuy nhiên, xu hướng này không giống nhau ở mọi phân khúc, nên so sánh tổng thể có thể gây hiểu nhầm.
 
-3. **Q3 — ADR tăng giữa hai giai đoạn đủ 12 tháng.** Từ P1 (09/2015–08/2016) sang P2 (09/2016–08/2017), ADR trung bình thô tăng **13,82% ở City** và **11,69% ở Resort**. Trong cùng tháng × loại phòng đặt, mức tăng là **13,23%** (CI 95%: 12,45–13,98%) và **10,87%** (CI: 9,65–12,16%). Chiều tăng vẫn giữ khi thêm phân khúc hoặc bỏ dòng trùng, nhưng chưa xác định được nguyên nhân tăng giá.
+3. **Q3 — ADR tăng ở cả hai khách sạn trong giai đoạn sau.** Xu hướng tăng vẫn xuất hiện khi so sánh cùng tháng và loại phòng, nhưng chưa đủ cơ sở để giải thích nguyên nhân.
 
-4. **Q4–Q5 — Dòng trùng và cơ cấu booking ảnh hưởng mạnh đến mức chênh lệch hủy; Non Refund là phát hiện bất ngờ nhất.** Với Q4, chênh lệch PRT − mã khác trong cùng khách sạn × phân khúc là **32,83 điểm phần trăm** (CI 95%: 31,78–33,82), nhưng còn **17,55** khi bỏ dòng trùng. Với Q5, tỷ lệ hủy thô của Non Refund là **99,4%**, trong khi 92,9% dòng của nhóm này là bản lặp sau dòng đầu. So trong cùng khách sạn × phân khúc × nhóm lead time, Non Refund hủy **99,10%** so với **24,58%** ở No Deposit, chênh **74,51 điểm phần trăm** (CI: 71,81–76,38). Các ô chính chỉ bao phủ 23,5% No Deposit. Hai câu đều là phân tích quan sát, chưa chứng minh quốc tịch hay chính sách đặt cọc gây ra khác biệt.
+4. **Q4–Q5 — Tỷ lệ hủy khác nhau theo nhóm quốc gia và loại đặt cọc.** Phát hiện bất ngờ nhất là nhóm Non Refund có tỷ lệ hủy cao. Mức chênh lệch còn phụ thuộc vào cơ cấu booking và cách xử lý dòng trùng.
 
-5. **Q6 — Random Forest cải thiện F1 lớp hủy so với baseline, nhưng còn nhiều cảnh báo nhầm.** Mô hình chính là **Random Forest Bộ A**, ngưỡng **0,26** chọn bằng Validation. Trên **26.565 booking Test**, mô hình đạt **F1 = 0,5983; Precision = 0,4708; Recall = 0,8205; AP = 0,5970; ROC-AUC = 0,7561; Brier = 0,1818**. F1 của Logistic Regression Bộ A là 0,5725, baseline luôn đoán không hủy là 0 và luôn đoán hủy là 0,4806. Mô hình bắt được **6.894/8.402 ca hủy**, bỏ sót 1.508 ca và cảnh báo nhầm 7.750 ca; khoảng 53% cảnh báo là nhầm. Kết quả chỉ được diễn giải dưới giả định snapshot của Bộ A, chưa đủ để tự động từ chối phòng hoặc quyết định mức overbooking.
+5. **Q6 — Random Forest cho kết quả dự đoán hủy tốt hơn mô hình cơ sở.** Tuy vậy, mô hình vẫn còn nhiều cảnh báo nhầm và cần được kiểm chứng thêm trước khi áp dụng thực tế.
 
 ### 4.2. Hạn chế
 
@@ -104,11 +104,10 @@ Nhóm chọn dữ liệu để tìm hiểu các mẫu hình đặt/hủy phòng 
 
 **Phần việc:** tiền xử lý chung; Q3, Q4.
 
-- **Khó khăn:** [Tự điền.]
-- **Cách vượt qua:** [Tự điền.]
-- **Điều học được:** [Tự điền.]
-- **Sử dụng LLM:** [Tự điền công cụ, nội dung đã hỏi và cách kiểm chứng; ghi rõ nếu không sử dụng.]
-
+- **Khó khăn:** Em gặp khó khăn trong việc chuẩn hóa kiểu dữ liệu, xử lý giá trị thiếu, xác định các dòng trùng lặp và đảm bảo tính nhất quán giữa các notebook. Ngoài ra, việc so sánh ADR và tỷ lệ hủy đặt phòng ở Q3, Q4 có thể bị ảnh hưởng bởi các yếu tố gây nhiễu.
+- **Cách vượt qua:** Em kiểm tra ý nghĩa từng thuộc tính trước khi xử lý, giữ lại các giá trị thiếu và dòng giống hệt khi chưa đủ căn cứ loại bỏ. Đồng thời, em thực hiện so sánh trong cùng điều kiện và kiểm tra độ vững của kết quả khi thay đổi cách xử lý dữ liệu.
+- **Điều học được:** Em hiểu rõ hơn về quy trình tiền xử lý dữ liệu, cách sử dụng pandas, quản lý dữ liệu dùng chung, phương pháp Bootstrap, trọng số và khoảng tin cậy 95%. Em cũng học được cách hạn chế ảnh hưởng của các yếu tố gây nhiễu và không đưa ra kết luận vượt quá bằng chứng dữ liệu.
+- **Sử dụng LLM:** Em sử dụng ChatGPT để tìm hiểu các kiến thức về tiền xử lý dữ liệu, phương pháp thống kê để trả lời câu hỏi Q3, Q4. Em dùng Claude để tham khảo cách tổ chức notebook và các thao tác pandas. Và em dùng Codex để kiểm tra lỗi code, tính nhất quán của dữ liệu và sự tương thích giữa các notebook.
 #### Trần Nhật Nam — 24120387
 
 **Phần việc:** Q5, Q6.
@@ -129,17 +128,8 @@ Hotel Booking Demand đã có các phân tích công khai về ADR, mùa vụ, l
 |---|---|---|---|
 | **alwin-saji-as** — [Hotel Booking Demand Analysis](https://github.com/alwin-saji-as/Hotel-Demand-Dataset-Analysis/blob/8dc9c69bee343bd839aad19cbc000fe95d87d76d/Notebook/Hotel_booking_analysis.ipynb) | Bỏ dòng trùng; phân tích ADR theo khách sạn × mùa và tỷ lệ hủy theo khách sạn × loại đặt cọc. Đã ghi nhận Non Refund có tỷ lệ hủy cao. | Q2, Q3, Q5 | Q2 so nhóm đặt trước 181–365 với 0–7 ngày trong cùng khách sạn × tháng-năm × loại phòng. Q3 so hai giai đoạn 12 tháng trong cùng tháng × loại phòng. Q5 so Non Refund với No Deposit trong cùng khách sạn × phân khúc × lead time, có CI bootstrap theo cụm và kiểm tra giữ/bỏ dòng trùng. |
 | **Rand Majed Salem (Randsalem19)** — [Hotel Booking Demand: Exploratory Analysis, Hypothesis Testing, and ML Preparation](https://github.com/Randsalem19/hotel-booking-demand-analysis/blob/d0e8ba5d6eb5b029f2ce898c636c3f452329039f/hotel-booking-demand-analysis/notebooks/Hotel_Booking_Demand_EDA.ipynb) | Giữ dòng trùng; so lead time giữa booking hủy/không hủy bằng Welch t-test và CI, kiểm định đặt cọc–hủy bằng chi-square/Cramér's V. Có Pipeline Logistic Regression, loại hai cột trạng thái kết quả và chia ngẫu nhiên phân tầng 80/20. | Q1, Q5, Q6 | Q1 đo số ngày từ lúc hủy đến ngày đến dự kiến, khác với lead time lúc đặt. Q5 đo chênh lệch trong cùng ô điều kiện, có CI theo cụm và kiểm tra độ vững. Q6 so hai mô hình với DummyClassifier, dùng CV theo thời gian và chọn ngưỡng trên Validation. |
-| **Vishwa0611** — [Hotel Booking Cancellations — Project Overview](https://github.com/Vishwa0611/Hotel-Booking-Analysis/blob/b6b28d14b1b674593a0107f1fe496b21239255c2/analysis%20and%20cleaning.ipynb) | Khám phá hủy theo lead time, đặt cọc và tháng đến; huấn luyện Logistic Regression và Random Forest với chia ngẫu nhiên phân tầng 80/20. | Q1, Q5, Q6 | Q1 xét khoảng cách từ ngày hủy tới ngày đến và các ngưỡng 3/7/14 ngày. Q5 kiểm soát khách sạn, phân khúc và nhóm lead time. Q6 đặt tiền xử lý trong Pipeline, chia Train/Validation/Test theo lịch triển khai, tuning bằng CV chỉ trên Train, rồi phân tích lỗi và kiểm tra độ nhạy. |
-
-
-### 5.2. Bài báo nghiên cứu liên quan
-
-| Nguồn | Nội dung liên quan | Câu hỏi liên quan | Điểm khác biệt của nhóm |
-|---|---|---|---|
-| **Kai-Sheng Song (2021)** — [Simultaneous statistical modelling of excess zeros, over/underdispersion, and multimodality with applications in hotel industry](https://pmc.ncbi.nlm.nih.gov/articles/PMC9042022/) | Nghiên cứu thời gian từ lúc hủy đến ngày nhận phòng trên dữ liệu hai khách sạn; xét các lượt hủy trong 30 ngày trước ngày đến và xây dựng mô hình Hermite tổng quát có thành phần tăng xác suất tại 0, với biến số đêm và log(ADR). | Q1 | Q1 của nhóm mô tả tỷ trọng hủy sát ngày trong số booking Canceled, so theo khách sạn/phân khúc, kiểm soát khoảng lead time, tính CI bootstrap theo cụm và thử ngưỡng 3/7/14 ngày. Nhóm không xây dựng mô hình Hermite. |
-| **Dan Yang & Xiaoling Miao (2024)** — [Predicting hotel booking cancellations using tree-based neural network](https://doi.org/10.7717/peerj-cs.2473) | Kết hợp mô hình cây với mạng nơ-ron để dự đoán hủy phòng; chia Train/Test 75/25 theo thời gian và dùng time-series CV trên Train. | Q6 | Q6 của nhóm dùng Logistic Regression và Random Forest cùng các baseline DummyClassifier, không xây dựng TNN. Nhóm chia thêm Validation để chọn mô hình/ngưỡng, dùng lịch tạo booking và thời điểm nhãn khả dụng, đối chiếu Bộ A/B, phân tích lỗi và kiểm tra độ nhạy với snapshot/dòng trùng. |
-
-Thời điểm hủy ở Q1, mùa vụ ADR ở Q2–Q3 và hiện tượng Non Refund ở Q5 đã có các nghiên cứu/phân tích trước. Phần bổ sung của nhóm nằm ở phạm vi câu hỏi, so sánh có kiểm soát, báo độ bao phủ, CI và kiểm tra độ vững; các kết quả vẫn là liên hệ quan sát.
+| **Marta Castrillo (marta99), Kaggle** — [Hotel Booking Demand EDA & Visualization](https://www.kaggle.com/code/marta99/hotel-booking-demand-eda-visualization) | Notebook khám phá và trực quan hóa bộ dữ liệu Hotel Booking Demand bằng Python. | Phần khám phá dữ liệu | Nhóm dùng khám phá dữ liệu làm cơ sở xây dựng Q1–Q5: xác định rõ phạm vi booking, so sánh trong cùng điều kiện, lượng hóa bất định bằng CI bootstrap theo cụm và kiểm tra độ vững khi thay đổi lựa chọn xử lý. |
+| **Sanjana Kothari (sanjana08), Kaggle** — [Hotel Booking Cancellation Prediction](https://www.kaggle.com/code/sanjana08/hotel-booking-cancellation-prediction) | Notebook dự đoán hủy phòng trên bộ dữ liệu Hotel Booking Demand, gồm các phần thu thập dữ liệu, EDA, xây dựng đặc trưng, mô hình và kết quả. | Q6 | Q6 của nhóm tập trung vào dự đoán ngay khi booking được tạo, với tập đặc trưng Bộ A giả định sẵn có tại thời điểm đó. Nhóm so Logistic Regression và Random Forest với DummyClassifier, chia Train/Validation/Test theo lịch triển khai, tuning bằng CV theo thời gian trên Train và chọn ngưỡng trên Validation; đồng thời phân tích lỗi và kiểm tra độ nhạy với snapshot/dòng trùng. |
 
 <a id="cach-chay"></a>
 ## 6. Cách chạy
